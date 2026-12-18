@@ -7,10 +7,6 @@ Uses an HC-SR04 ultrasonic sensor to measure distance with sound waves and turns
 
 | Component | Pin | Arduino Uno Pin |
 | :--- | :--- | :--- |
-
-https://github.com/user-attachments/assets/0e809c35-b150-47fb-8ffd-2e12b850c8e7
-
-
 | HC-SR04 Ultrasonic | `VCC` | `5V` |
 | HC-SR04 Ultrasonic | `GND` | `GND` |
 | HC-SR04 Ultrasonic | `TRIG` | `D8` |
@@ -21,3 +17,5 @@ https://github.com/user-attachments/assets/0e809c35-b150-47fb-8ffd-2e12b850c8e7
 ## Notes
 * A `220 Ω` resistor is placed in series with the Red LED to limit current and prevent it from burning out.
 * The HC-SR04 has a ~2–3 cm blind spot directly in front of the sensor.
+
+https://github.com/user-attachments/assets/0e809c35-b150-47fb-8ffd-2e12b850c8e7
