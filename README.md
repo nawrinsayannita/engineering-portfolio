@@ -1,2 +1,21 @@
-# engineering-portfolio
-Wiring diagrams, code, and test logs for built Arduino Uno electronics and autonomous robot prototype
+# Engineering Portfolio
+
+A documentation tracking how I wired components, programmed an Arduino Uno, and tested working robot and electronics prototypes.
+
+## Hardware Platform
+* **Microcontroller:** Arduino Uno R3 (ATmega328P)
+* **Sensors:** HC-SR04 Ultrasonic Distance Sensor, IR Obstacle/Line Modules (x2), LDR Photoresistor Module
+* **Actuators:** MG90S Metal-Gear Micro Servo, DC Gear Motors (2WD Chassis), L298N Dual H-Bridge Motor Driver
+* **Power System:** 2S 18650 Li-ion Battery Pack (7.4V nominal / 8.4V peak)
+
+## Build Log
+
+| ID | Project | Core Concepts | Status |
+| :--- | :--- | :--- | :--- |
+| `01` | [Ultrasonic Proximity Indicator](./01-ultrasonic-proximity-led) | Digital I/O, Ultrasonic Echo Timing (`pulseIn`), Current Limiting | In Progress |
+| `02` | [Ambient Light Controller](./02-ldr-ambient-light) | Analog-to-Digital Conversion (`analogRead`), Threshold Logic | Planned |
+| `03` | [Touchless Actuated Gate](./03-touchless-gate) | PWM Angle Control (`Servo.h`), Sensor-Actuator Integration | Planned |
+| `04` | [180° Ultrasonic RADAR](./04-ultrasonic-radar) | Sweeping Servo Kinematics, Serial Telemetry | Planned |
+| `05` | [Autonomous Line Follower](./05-line-following-robot) | Dual-IR Differential Steering, L298N H-Bridge Control | Planned |
+| `06` | [Autonomous Obstacle Avoider](./06-obstacle-avoiding-robot) | Active Environment Scanning, Autonomous Path Selection | Planned |
+
