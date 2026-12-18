@@ -27,6 +27,6 @@ https://github.com/user-attachments/assets/0e809c35-b150-47fb-8ffd-2e12b850c8e7
 
 ## **Development & Testing**
 
-• **Code**: Generated with AI to match my chosen pins (TRIG on D8, ECHO on D10, LED on D7), and adjusted the trigger distance to 30 cm after testing on my desk.
+• **Code**: Generated with AI to match my chosen pins (TRIG on D8, ECHO on D10, LED on D7), and adjusted the preferred trigger distance after testing on my desk.
 
 • **Troubleshooting**: Used Arduino's Serial Monitor to confirm the sensor was reading real distances while fixing the breadboard LED wiring and USB port lock.
