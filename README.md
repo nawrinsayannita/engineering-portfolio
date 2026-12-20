@@ -13,7 +13,9 @@ A documentation tracking how I wired components, programmed an Arduino Uno, and 
 | ID | Project | Core Concepts | Status |
 | :--- | :--- | :--- | :--- |
 | `01` | [Ultrasonic Proximity Indicator](./01-ultrasonic-proximity-led) | Ultrasonic distance sensing, LED alert control, resistor protection | Completed ✅|
-| `02` | [Ambient Light Controller](./02-ldr-ambient-light) | Analog-to-Digital Conversion (`analogRead`), Threshold Logic | Planned |
+
+| `02` | [Motion & Darkness Light (Pushbutton Override)](./02-ldr-ambient-light) | Analog light sensing, ultrasonic presence detection, pushbutton manual override | In Progress |
+
 | `03` | [Touchless Actuated Gate](./03-touchless-gate) | PWM Angle Control (`Servo.h`), Sensor-Actuator Integration | Planned |
 | `04` | [180° Ultrasonic RADAR](./04-ultrasonic-radar) | Sweeping Servo Kinematics, Serial Telemetry | Planned |
 | `05` | [Autonomous Line Follower](./05-line-following-robot) | Dual-IR Differential Steering, L298N H-Bridge Control | Planned |
