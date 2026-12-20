@@ -20,7 +20,7 @@ Monitors both room brightness and nearby presence so the LED turns on automatica
 | 5mm Red LED | Short leg (`-`) | `GND` |
 
 
-## Why a Voltage Divider Is Needed
+## Why a Voltage Divider Is Needed (for the light sensor)
 The Arduino's `Analog` pin measures voltage (`0V` to `5V`), not resistance directly. Because a bare LDR only changes its resistance in response to light, it is paired in series with a fixed `10 kΩ` resistor between `5V` and `GND` to form a voltage divider, with `A0` reading the midpoint voltage:
 
 * **Bright Light:** The LDR's resistance drops low, allowing `5V` to pull the midpoint (`A pin`) high.
