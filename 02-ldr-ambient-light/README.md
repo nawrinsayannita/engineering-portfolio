@@ -19,13 +19,6 @@ Sweeps an ultrasonic distance sensor across a 120° arc (`30°` to `150°`) usin
 | 5mm Red LED | Short leg (`-`) | `GND` rail |
 
 
-## Why a Voltage Divider Is Needed (for the light sensor)
-The Arduino's `Analog` pin measures voltage (`0V` to `5V`), not resistance directly. Because a bare LDR only changes its resistance in response to light, it is paired in series with a fixed `10 kΩ` resistor between `5V` and `GND` to form a voltage divider, with `A0` reading the midpoint voltage:
-
-* **Bright Light:** The LDR's resistance drops low, allowing `5V` to pull the midpoint (`A pin`) high.
-* **Darkness:** The LDR's resistance rises high, allowing the `10 kΩ` resistor to pull the midpoint (`A pin`) down toward `0V`.
-* **Physical Hardware Note:** On the physical desk build, the **pre-built LDR sensor module** already includes this series resistor , outputting the divided midpoint voltage directly through its `Analog` pin.
-
 ## Build & Troubleshooting Notes
 • **Simulation vs. Physical Build:** Tinkercad was used to test the logic; pins and thresholds differ from the physical build.
   
