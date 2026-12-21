@@ -1,4 +1,4 @@
-# 02 — Presence & Darkness Light (Rocket Switch Override)
+# 02 — Presence & Darkness Light (Rocker Switch Override)
 
 ## What It Does
 Sweeps an ultrasonic distance sensor across a 120° arc (`30°` to `150°`) using a micro servo while monitoring room brightness with an LDR module. When the room is dark and presence is detected within `40 cm`, the Red LED turns on and holds for 2 seconds—with a physical rocker switch to manually force the light off anytime.
