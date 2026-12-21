@@ -24,14 +24,16 @@ The Arduino's `Analog` pin measures voltage (`0V` to `5V`), not resistance direc
 
 * **Bright Light:** The LDR's resistance drops low, allowing `5V` to pull the midpoint (`A pin`) high.
 * **Darkness:** The LDR's resistance rises high, allowing the `10 kΩ` resistor to pull the midpoint (`A pin`) down toward `0V`.
-* **Physical Hardware Note:** On the physical desk build, the **pre-built LDR sensor module** already includes this series resistor on its PCB, outputting the divided midpoint voltage directly through its `Analog` pin.
+* **Physical Hardware Note:** On the physical desk build, the **pre-built LDR sensor module** already includes this series resistor , outputting the divided midpoint voltage directly through its `Analog` pin.
 
 ## Build & Troubleshooting Notes
-* **Simulation vs. Physical Build:** The Tinkercad simulation was not wired pin-for-pin identically to the desk prototype—it was used solely as a conceptual sandbox to verify the circuit logic, voltage divider behavior, and threshold rules before assembling the physical hardware.
-* **Power Split for Servo Stability:** The MG90S servo only vibrated when powered through the breadboard rails alongside the sensors. Connecting the servo directly to the Arduino's `5V` and `GND` pins while running the LDR, HC-SR04, and LED off the `3.3V` rail and second `GND` pin solved the voltage drop and kept sensor readings clean.  While standard HC-SR04 datasheets specify 5V, this module operated reliably at 3.3V for short-range (40 cm) desk detection, keeping the sensor rail isolated from servo motor noise.
-* **Servo Centering & Mounting:** Centered the servo electronically at `90°` before attaching the double-arm horn so the mounted HC-SR04 sweeps symmetrically from `30°` to `150°` in `5°` steps.
-* **Testing Without a Multimeter:** Before wiring the rocker switch into `D3`, I tested its ON/OFF orientation by building a simple test loop with the Arduino, LED, and resistor to see which side completed the circuit.
-* **Light Threshold Calibration:** Tested during midday light, so I adjusted the threshold to `450` for afternoon testing (whereas `600` works cleanly in complete darkness).
-* **Code:** Generated with AI to combine servo sweeping, analog light sensing (`A0`), ultrasonic presence checks (`D8`/`D10`) with a 2-second hold timer, and a manual override switch (`D3`).
+* **Simulation vs. Physical Build:** Tinkercad was used to test the logic; pins and thresholds differ from the physical build.
+Build Notes & Troubleshooting
+
+• **Fixing the Shaky Servo (Power Split):** At first, the MG90S servo just vibrated instead of moving smoothly because it was sharing power with the sensors on the breadboard. Plugging the servo directly into the Arduino's 5V and GND pins—while moving the LDR, ultrasonic sensor (HC-SR04), and LED over to the 3.3V rail and the second GND pin—solved the power drop. Even though the HC-SR04 usually asks for 5V, it worked fine at 3.3V for short 40 cm desk detection, and separating the power kept the sensor readings steady.
+• **Lining Up the Servo:** The servo was set to 90° in code first before attaching the double-arm horn so the mounted ultrasonic sensor sweeps evenly from 30° to 150° in 5° steps.
+• **Testing the Switch Without a Multimeter:** Without a multimeter to check which side of the rocker switch was ON or OFF, a quick test loop was built using the Arduino's power pins, an LED, and a resistor to see which side lit up before wiring it into D3.
+• **Adjusting the Light Sensor:** For afternoon testing, the light sensor (A0) threshold was adjusted to 450 so it would trigger in daylight, while 600 works cleanly in complete darkness.
+• **Code:** Generated with AI to combine the servo sweep, light sensor (A0), ultrasonic distance check (D8/D10) with a 2-second hold timer, and manual override switch (D3).
   
 https://github.com/user-attachments/assets/20971754-146a-4fd3-893a-d7b9789c3025
