@@ -1,6 +1,6 @@
 #include <Servo.h>
 
-// PROJECT 02: SMOOTH RADAR PRESENCE & DARKNESS LIGHT WITH ROCKER OVERRIDE
+// PROJECT 02: SMOOTH RADAR PRESENCE & DARKNESS LIGHT WITH ROCKET OVERRIDE
 Servo scannerServo;
 int servoPin = 11;      // Servo Signal -> D11 (~PWM)
 int ldrPin = A0;        // LDR Module AO -> A0
