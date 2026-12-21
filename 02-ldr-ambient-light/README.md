@@ -1,4 +1,4 @@
-# 02 — Presence & Darkness Light (Rocker Switch Override)
+# 02 — Presence & Darkness Light (Rocket Switch Override)
 
 ## What It Does
 Sweeps an ultrasonic distance sensor across a 120° arc (`30°` to `150°`) using a micro servo while monitoring room brightness with an LDR module. When the room is dark and presence is detected within `40 cm`, the Red LED turns on and holds for 2 seconds—with a physical rocker switch to manually force the light off anytime.
@@ -38,6 +38,13 @@ The Arduino's `Analog` pin measures voltage (`0V` to `5V`), not resistance direc
 • **Adjusting the Light Sensor:** For afternoon testing, the light sensor (A0) threshold was adjusted to 450 so it would trigger in daylight, while 600 works cleanly in complete darkness.
 
 • **Code:** Generated with AI to combine the servo sweep, light sensor (A0), ultrasonic distance check (D8/D10) with a 2-second hold timer, and manual override switch (D3).
+
+
+## Limitations
+* **Living vs. Non-Living:** The HC-SR04 only bounces sound waves off solid surfaces, so it triggers on any object within 40 cm—whether a person or a chair.
+* **Distance vs. Motion:** It measures distance rather than actual movement.
+
+
   
 https://github.com/user-attachments/assets/20971754-146a-4fd3-893a-d7b9789c3025
 
