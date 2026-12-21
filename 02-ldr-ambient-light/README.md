@@ -40,3 +40,8 @@ The Arduino's `Analog` pin measures voltage (`0V` to `5V`), not resistance direc
 • **Code:** Generated with AI to combine the servo sweep, light sensor (A0), ultrasonic distance check (D8/D10) with a 2-second hold timer, and manual override switch (D3).
   
 https://github.com/user-attachments/assets/20971754-146a-4fd3-893a-d7b9789c3025
+
+
+https://github.com/user-attachments/assets/3d78b544-6734-4774-9515-d1c023322eb1
+
+
