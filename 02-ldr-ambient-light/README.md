@@ -1,5 +1,3 @@
-# 02 — Motion & Darkness Light (Pushbutton Override)
-
 # 02 — Motion & Darkness Light (Rocker Switch Override)
 
 ## What It Does
@@ -34,3 +32,5 @@ The Arduino's `Analog` pin measures voltage (`0V` to `5V`), not resistance direc
 * **Testing Without a Multimeter:** Before wiring the rocker switch into `D3`, I tested its ON/OFF orientation by building a simple test loop with the Arduino, LED, and resistor to see which side completed the circuit.
 * **Light Threshold Calibration:** Tested during midday light, so I adjusted the threshold to `450` for afternoon testing (whereas `600` works cleanly in complete darkness).
 * **Code:** Generated with AI to combine servo sweeping, analog light sensing (`A0`), ultrasonic presence checks (`D8`/`D10`) with a 2-second hold timer, and a manual override switch (`D3`).
+
+https://github.com/user-attachments/assets/20971754-146a-4fd3-893a-d7b9789c3025
