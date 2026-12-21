@@ -1,23 +1,24 @@
 # 02 — Motion & Darkness Light (Pushbutton Override)
 
+# 02 — Motion & Darkness Light (Rocker Switch Override)
+
 ## What It Does
-Monitors both room brightness and nearby presence so the LED turns on automatically only when the room is dark and someone is nearby—with a physical pushbutton to manually force the light off anytime.
+Sweeps an ultrasonic distance sensor across a 120° arc (`30°` to `150°`) using a micro servo while monitoring room brightness with an LDR module. When the room is dark and presence is detected within `40 cm`, the Red LED turns on and holds for 2 seconds—with a physical rocker switch to manually force the light off anytime.
 
 ## Wiring Map
 
 | Component | Pin | Arduino Uno Pin |
 | :--- | :--- | :--- |
-| LDR Light Sensor | `VCC` | `5V` |
-| LDR Light Sensor | `GND` | `GND` |
+| MG90S Micro Servo | `VCC` (Red) | `5V` (Direct header) |
+| MG90S Micro Servo | `GND` (Brown) | `GND` (Direct header) |
+| MG90S Micro Servo | `Signal` (Orange) | `D11` (`~` PWM) |
+| LDR Light Sensor | `VCC` / `GND` | `3.3V` rail / `GND` rail |
 | LDR Light Sensor | `AO` (Analog Out) | `A0` |
-| HC-SR04 Ultrasonic | `VCC` | `5V` |
-| HC-SR04 Ultrasonic | `GND` | `GND` |
-| HC-SR04 Ultrasonic | `TRIG` | `D8` |
-| HC-SR04 Ultrasonic | `ECHO` | `D10` |
-| Pushbutton Switch | Leg 1 | `D4` |
-| Pushbutton Switch | Diagonally opposite leg | `GND` |
+| HC-SR04 Ultrasonic | `VCC` / `GND` | `3.3V` rail / `GND` rail |
+| HC-SR04 Ultrasonic | `TRIG` / `ECHO` | `D8` / `D10` |
+| Rocker Switch | Pin 1 / Pin 2 | `D3` (`INPUT_PULLUP`) / `GND` rail |
 | 5mm Red LED | Long leg (`+`) via `220 Ω` resistor | `D7` |
-| 5mm Red LED | Short leg (`-`) | `GND` |
+| 5mm Red LED | Short leg (`-`) | `GND` rail |
 
 
 ## Why a Voltage Divider Is Needed (for the light sensor)
@@ -27,6 +28,9 @@ The Arduino's `Analog` pin measures voltage (`0V` to `5V`), not resistance direc
 * **Darkness:** The LDR's resistance rises high, allowing the `10 kΩ` resistor to pull the midpoint (`A pin`) down toward `0V`.
 * **Physical Hardware Note:** On the physical desk build, the **pre-built LDR sensor module** already includes this series resistor on its PCB, outputting the divided midpoint voltage directly through its `Analog` pin.
 
-## Development & Testing
-* **Code:** Generated with AI to combine analog light readings (`A0`), ultrasonic distance checks (`D8`/`D10`), and a pushbutton manual override (`D4`), then calibrated the light and distance cutoffs on my desk.
-* **Key Notes:** Used `INPUT_PULLUP` on `D4` so the pushbutton works cleanly with two wires and no extra resistor.
+## Build & Troubleshooting Notes
+* **Power Split for Servo Stability:** The MG90S servo only vibrated when powered through the breadboard rails alongside the sensors. Connecting the servo directly to the Arduino's `5V` and `GND` pins while running the LDR, HC-SR04, and LED off the `3.3V` rail and second `GND` pin solved the current drop completely.
+* **Servo Centering & Mounting:** Centered the servo electronically at `90°` before attaching the double-arm horn so the mounted HC-SR04 sweeps symmetrically from `30°` to `150°` in `5°` steps.
+* **Testing Without a Multimeter:** Before wiring the rocker switch into `D3`, I tested its ON/OFF orientation by building a simple test loop with the Arduino, LED, and resistor to see which side completed the circuit.
+* **Light Threshold Calibration:** Tested during midday light, so I adjusted the threshold to `450` for afternoon testing (whereas `600` works cleanly in complete darkness).
+* **Code:** Generated with AI to combine servo sweeping, analog light sensing (`A0`), ultrasonic presence checks (`D8`/`D10`) with a 2-second hold timer, and a manual override switch (`D3`).
