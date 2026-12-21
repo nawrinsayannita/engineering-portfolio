@@ -27,7 +27,7 @@ The Arduino's `Analog` pin measures voltage (`0V` to `5V`), not resistance direc
 * **Physical Hardware Note:** On the physical desk build, the **pre-built LDR sensor module** already includes this series resistor , outputting the divided midpoint voltage directly through its `Analog` pin.
 
 ## Build & Troubleshooting Notes
-* **Simulation vs. Physical Build:** Tinkercad was used to test the logic; pins and thresholds differ from the physical build.
+• **Simulation vs. Physical Build:** Tinkercad was used to test the logic; pins and thresholds differ from the physical build.
   
 • **Fixing the Shaky Servo (Power Split):** At first, the MG90S servo just vibrated instead of moving smoothly because it was sharing power with the sensors on the breadboard. Plugging the servo directly into the Arduino's 5V and GND pins—while moving the LDR, ultrasonic sensor (HC-SR04), and LED over to the 3.3V rail and the second GND pin—solved the power drop. Even though the HC-SR04 usually asks for 5V, it worked fine at 3.3V for short 40 cm desk detection, and separating the power kept the sensor readings steady.
 
