@@ -28,12 +28,15 @@ The Arduino's `Analog` pin measures voltage (`0V` to `5V`), not resistance direc
 
 ## Build & Troubleshooting Notes
 * **Simulation vs. Physical Build:** Tinkercad was used to test the logic; pins and thresholds differ from the physical build.
-Build Notes & Troubleshooting
-
+  
 • **Fixing the Shaky Servo (Power Split):** At first, the MG90S servo just vibrated instead of moving smoothly because it was sharing power with the sensors on the breadboard. Plugging the servo directly into the Arduino's 5V and GND pins—while moving the LDR, ultrasonic sensor (HC-SR04), and LED over to the 3.3V rail and the second GND pin—solved the power drop. Even though the HC-SR04 usually asks for 5V, it worked fine at 3.3V for short 40 cm desk detection, and separating the power kept the sensor readings steady.
+
 • **Lining Up the Servo:** The servo was set to 90° in code first before attaching the double-arm horn so the mounted ultrasonic sensor sweeps evenly from 30° to 150° in 5° steps.
+
 • **Testing the Switch Without a Multimeter:** Without a multimeter to check which side of the rocker switch was ON or OFF, a quick test loop was built using the Arduino's power pins, an LED, and a resistor to see which side lit up before wiring it into D3.
+
 • **Adjusting the Light Sensor:** For afternoon testing, the light sensor (A0) threshold was adjusted to 450 so it would trigger in daylight, while 600 works cleanly in complete darkness.
+
 • **Code:** Generated with AI to combine the servo sweep, light sensor (A0), ultrasonic distance check (D8/D10) with a 2-second hold timer, and manual override switch (D3).
   
 https://github.com/user-attachments/assets/20971754-146a-4fd3-893a-d7b9789c3025
