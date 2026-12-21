@@ -14,7 +14,7 @@ Sweeps an ultrasonic distance sensor across a 120° arc (`30°` to `150°`) usin
 | LDR Light Sensor | `AO` (Analog Out) | `A0` |
 | HC-SR04 Ultrasonic | `VCC` / `GND` | `3.3V` rail / `GND` rail |
 | HC-SR04 Ultrasonic | `TRIG` / `ECHO` | `D8` / `D10` |
-| Rocker Switch | Pin 1 / Pin 2 | `D3` (`INPUT_PULLUP`) / `GND` rail |
+| Rocker Switch | Pin 1 / Pin 2 | `D3` / `GND` rail |
 | 5mm Red LED | Long leg (`+`) via `220 Ω` resistor | `D7` |
 | 5mm Red LED | Short leg (`-`) | `GND` rail |
 
