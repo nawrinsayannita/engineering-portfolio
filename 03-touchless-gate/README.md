@@ -16,7 +16,7 @@ Watches the entrance of a miniature barrier gate using an ultrasonic distance se
 | Rocker Switch (Shutdown) | Pin 1 / Pin 2 | `D4` (`INPUT_PULLUP`) / `GND` rail |
 
 ## Build & Troubleshooting Notes
-* **Tinkercad vs. Physical Setup:** Since Tinkercad does not include physical gate parts, the rotating servo horn itself was treated as the barrier arm to verify the logic before assembling the physical booth on the desk.
+* **Tinkercad vs. Physical Setup:** Since Tinkercad does not include physical gate parts, the rotating servo horn itself was treated as the barrier arm to verify the logic. Also, Tinkercad was used to test the logic; pins and thresholds differ from the physical build.
 * **Custom Pin Assignments & Trigger Distance:** All Arduino pin numbers in the code were chosen and set to match the physical layout, and the `13 cm` trigger distance was selected based on real desk measurements of the booth entrance.
 * **Finding the Real Servo Angles & Slower Speed:** Multiple angles had to be tested to find what sat flat horizontal and lifted noticeably upward—settling on `50°` for closed and `0°` for open. Because the initial movement was too fast, the code was updated with AI to step the servo in small `3°` increments (`25 ms` delay) so the paper arm opens and closes gently.
 * **Repositioning the Ultrasonic Sensor:** The HC-SR04's initial mounting spot did not detect approaching objects reliably, so it was repositioned closer to the road surface facing the entrance.
