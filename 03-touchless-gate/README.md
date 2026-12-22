@@ -17,11 +17,12 @@ Watches the entrance of a miniature barrier gate using an ultrasonic distance se
 
 ## Build & Troubleshooting Notes
 * **Tinkercad vs. Physical Setup:** Since Tinkercad does not include physical gate parts, the rotating servo horn itself was treated as the barrier arm to verify the logic before assembling the physical booth on the desk.
-* **Finding the Real Servo Angles:** Initial physical assembly was straightforward, but multiple angles had to be tested to find what sat flat horizontal and lifted noticeably upward—settling on `50°` for closed and `0°` for open, moving in `3°` steps (`25 ms` delay) so the paper arm lifts smoothly instead of snapping.
-* **Repositioning the Ultrasonic Sensor:** The HC-SR04's initial mounting spot did not detect approaching objects reliably, so it was repositioned closer to the road surface facing the entrance at a `13 cm` trigger range.
-* **Debugging the Open-Gate LED:** Getting the "Go" LED to turn on required extensive troubleshooting across different resistors, breadboard columns, Arduino pins, jumper wires, and LEDs before discovering that both the original LED and a jumper wire were faulty. Replacing both resolved the issue, and since only working Red LEDs were available, two separate Red LEDs were used to indicate Stop (`D8`) and Go (`D2`).
+* **Custom Pin Assignments & Trigger Distance:** All Arduino pin numbers in the code were chosen and set to match the physical layout, and the `13 cm` trigger distance was selected based on real desk measurements of the booth entrance.
+* **Finding the Real Servo Angles & Slower Speed:** Multiple angles had to be tested to find what sat flat horizontal and lifted noticeably upward—settling on `50°` for closed and `0°` for open. Because the initial movement was too fast, the code was updated with AI to step the servo in small `3°` increments (`25 ms` delay) so the paper arm opens and closes gently.
+* **Repositioning the Ultrasonic Sensor:** The HC-SR04's initial mounting spot did not detect approaching objects reliably, so it was repositioned closer to the road surface facing the entrance.
+* **Debugging the Open-Gate LED:** Getting the "Go" LED to turn on required troubleshooting across different resistors, breadboard columns, Arduino pins, jumper wires, and LEDs before discovering that both the original LED and a jumper wire were faulty. Replacing both resolved the issue, and since only working Red LEDs were available, two separate Red LEDs were used to indicate Stop (`D8`) and Go (`D2`).
 * **Power Split:** The MG90S servo was powered directly from the Arduino's `5V` and `GND` pins while running the HC-SR04 and LEDs off the `3.3V` rail and second `GND` pin for stable operation.
-* **Code:** Generated with AI to combine ultrasonic distance filtering, smooth servo angle stepping, dual-LED status signals, and a complete shutdown override switch.
+* **Code:** Generated and adjusted with AI for ultrasonic distance filtering, slow servo stepping, dual-LED status signals, and a complete shutdown override switch.
 
 ## Limitations
 * **No Object vs. Vehicle Classification:** The HC-SR04 only measures distance to solid surfaces, so any object entering the `13 cm` zone (a hand, battery cell, or toy car) triggers the barrier.
