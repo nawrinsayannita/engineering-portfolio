@@ -18,4 +18,6 @@ A documentation tracking how I wired components, programmed an Arduino Uno, and 
 | `04` | [180° Ultrasonic RADAR](./04-ultrasonic-radar) | Sweeping Servo Kinematics, Serial Telemetry | Planned |
 | `05` | [Autonomous Line Follower](./05-line-following-robot) | Dual-IR Differential Steering, L298N H-Bridge Control | Planned |
 | `06` | [Autonomous Obstacle Avoider](./06-obstacle-avoiding-robot) | Active Environment Scanning, Autonomous Path Selection | Planned |
+| `07`| [Bidirectional Railway Crossing Gate](./07-bidirectional-railway-crossing-gate) | Servo barrier control, dual-IR latching detection,                                   Red/Green signal logic| planned |
+
 
