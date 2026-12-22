@@ -13,7 +13,7 @@ Watches the entrance of a miniature barrier gate using an ultrasonic distance se
 | HC-SR04 Ultrasonic | `TRIG` / `ECHO` | `D11` / `D12` |
 | Red LED 1 ("Stop" / Closed) | Long leg (`+`) via `220 Ω` resistor | `D8` (Short leg to `GND` rail) |
 | Red LED 2 ("Go" / Open) | Long leg (`+`) via `220 Ω` resistor | `D2` (Short leg to `GND` rail) |
-| Rocker Switch (Shutdown) | Pin 1 / Pin 2 | `D4` (`INPUT_PULLUP`) / `GND` rail |
+| Rocker Switch (Shutdown) | Pin 1 / Pin 2 | `D4` / `GND` rail |
 
 ## Build & Troubleshooting Notes
 * **Tinkercad vs. Physical Setup:** Since Tinkercad does not include physical gate parts, the rotating servo horn itself was treated as the barrier arm to verify the logic. Also, Tinkercad was used to test the logic; pins and thresholds differ from the physical build.
