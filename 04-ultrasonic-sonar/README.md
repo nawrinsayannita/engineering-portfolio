@@ -26,3 +26,13 @@ Sweeps an ultrasonic sensor from `30°` to `150°` and sends live `angle,distanc
 * **No Mass or Object Identification:** Echo timing only measures distance to a surface, not object weight or identity.
 * **Unexplained LED Dimming:** The Red LED grew dimmer over extended testing, and the exact cause could not be determined.
 
+
+
+https://github.com/user-attachments/assets/347f7d1e-dbf3-4a97-8dfc-815cbfa424d3
+
+
+
+https://github.com/user-attachments/assets/307aae65-c474-4af5-9301-8671a9208f7c
+
+
+
